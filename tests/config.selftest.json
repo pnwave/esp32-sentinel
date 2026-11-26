@@ -1,0 +1,17 @@
+{
+  "beacon_ip": "192.0.2.1",
+  "beacon_iface": "lo",
+  "beacon_bssid": "",
+  "beacon_interval": 2,
+  "beacon_fail_threshold": 3,
+  "ext_target": "192.0.2.2",
+  "ext_interval": 1,
+  "ext_fail_threshold": 3,
+  "ext_iface": "no_such_iface",
+  "require_carrier_down": true,
+  "boot_grace_seconds": 0,
+  "dry_run": true,
+  "ping_count": 1,
+  "ping_timeout": 1,
+  "alert_cmd": "true"
+}

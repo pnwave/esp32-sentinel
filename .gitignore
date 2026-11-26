@@ -1,0 +1,15 @@
+# 编译产物
+build/
+
+# 日志
+logs/
+*.log
+
+# 机器特定的部署配置（含 BSSID / 接口名）
+deploy/config.host01.json
+deploy/esp32-beacon.nmconnection
+deploy/90-esp32-beacon.netplan.yaml
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+{
+  "beacon_ip": "192.168.4.1",
+  "beacon_iface": "wlan1",
+  "beacon_bssid": "",
+  "beacon_interval": 30,
+  "beacon_fail_threshold": 3,
+  "ext_target": "223.5.5.5",
+  "ext_interval": 10,
+  "ext_fail_threshold": 3,
+  "ext_iface": "eth0",
+  "require_carrier_down": true,
+  "boot_grace_seconds": 300,
+  "dry_run": true,
+  "ping_count": 1,
+  "ping_timeout": 2,
+  "alert_cmd": "logger -t esp32-sentinel '哨兵告警: 信标丢失但外网通，ESP32 需检修'",
+  "beacon_conn": "esp32-beacon"
+}

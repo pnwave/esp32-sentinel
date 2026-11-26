@@ -1,0 +1,20 @@
+[Unit]
+Description=市电哨兵看门狗（ESP32 信标 + 外网双门禁）
+After=network-online.target multi-user.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 副网卡关省电：由独立脚本完成，避免 systemd 内联引号解析问题
+ExecStartPre=/opt/esp32-sentinel/esp32-sentinel-prestart.sh
+ExecStart=/usr/bin/python3 /opt/esp32-sentinel/esp32-sentinel-watchdog.py
+Restart=always
+RestartSec=5
+# 配置解析失败（exit 3）时不要无限重启：停下并进入 failed，方便人发现
+RestartPreventExitStatus=3
+# 允许访问无线管理（CAP_NET_ADMIN）+ 原始 ICMP 套接字（CAP_NET_RAW，ping 必需）
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+
+[Install]
+WantedBy=multi-user.target
